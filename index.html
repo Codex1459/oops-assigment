@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Voting System</title>
+    <meta name="description" content="A secure, object-oriented online voting platform.">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for Results -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">VoteSecure</h1>
+        <div class="nav-links">
+            <button onclick="app.showPage('home-page')" class="nav-btn">Home</button>
+            <button id="nav-register-btn" onclick="app.showPage('register-page')" class="nav-btn">Register</button>
+            <button onclick="app.showPage('candidate-page')" class="nav-btn">Add Candidate</button>
+            <button onclick="app.showPage('vote-page')" class="nav-btn">Vote</button>
+            <button onclick="app.showPage('results-page')" class="nav-btn">Results</button>
+        </div>
+    </nav>
+
+    <!-- Notification Toast Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="card hero-card">
+                <h2>Welcome to VoteSecure</h2>
+                <p>A transparent and secure voting platform designed with your comfort in mind. Register as a voter, add candidates, and cast your vote.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="app.showPage('register-page')">Register to Vote</button>
+                    <button class="btn-secondary" onclick="app.showPage('vote-page')">Cast Vote</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Voter Page -->
+        <section id="register-page" class="page">
+            <div class="card">
+                <h2>Register Voter</h2>
+                <p class="subtitle">Enroll a new voter into the system.</p>
+                <form id="register-form" class="form-layout" onsubmit="event.preventDefault(); app.handleRegisterVoter();">
+                    <div class="input-group">
+                        <label for="reg-voter-id">Voter ID</label>
+                        <input type="text" id="reg-voter-id" placeholder="e.g., V001" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-voter-name">Full Name</label>
+                        <input type="text" id="reg-voter-name" placeholder="John Doe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+            
+            <div class="card mt-20">
+                <h3>Registered Voters</h3>
+                <ul id="voters-list" class="list-view">
+                    <!-- Voters injected via JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Add Candidate Page -->
+        <section id="candidate-page" class="page">
+            <div class="card">
+                <h2>Add Candidate</h2>
+                <p class="subtitle">Nominate a new candidate for the election.</p>
+                <form id="candidate-form" class="form-layout" onsubmit="event.preventDefault(); app.handleAddCandidate();">
+                    <div class="input-group">
+                        <label for="add-candidate-id">Candidate ID</label>
+                        <input type="text" id="add-candidate-id" placeholder="e.g., C001" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="add-candidate-name">Candidate Name</label>
+                        <input type="text" id="add-candidate-name" placeholder="Jane Smith" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Candidate</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Vote Page -->
+        <section id="vote-page" class="page">
+            <div class="card">
+                <h2>Cast Your Vote</h2>
+                <div id="vote-section-content">
+                    <div class="input-group mb-20">
+                        <label for="vote-voter-id">Enter your Voter ID:</label>
+                        <input type="text" id="vote-voter-id" placeholder="e.g., V001">
+                    </div>
+                    
+                    <h3>Select a Candidate</h3>
+                    <div class="candidates-grid" id="candidates-grid">
+                        <!-- Candidates injected via JS -->
+                    </div>
+                </div>
+                <div id="election-closed-msg" class="closed-msg" style="display: none;">
+                    <h3>The election is currently closed.</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="results-page" class="page">
+            <div class="card">
+                <div class="results-header">
+                    <h2>Election Results</h2>
+                </div>
+                
+                <div class="winner-banner" id="winner-banner" style="display: none;">
+                    <!-- Winner injected via JS -->
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+                
+                <div class="results-list" id="results-list">
+                    <!-- Results injected via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
