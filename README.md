@@ -1,8 +1,8 @@
-# 🗳️ Secure Online Voting System v1.0
+#  Secure Online Voting System v1.0
 
 A high-performance, GUI-based voting management system built with C++ and the Win32 API. This application features a modern "Deep Oceanic" dark theme and robust voting logic designed for academic and small-scale election management.
 
-## ✨ Features
+##  Features
 
 - **Voter Registration**: Securely register voters with unique IDs.
 - **Candidate Management**: Add candidates and view them in real-time.
@@ -10,14 +10,14 @@ A high-performance, GUI-based voting management system built with C++ and the Wi
 - **Live Results**: Real-time sorted leaderboard with winner detection (including tie-handling).
 - **Premium UI**: Modern dark mode interface built with color theory principles and Segoe UI typography.
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **Language**: C++11 or higher
 - **Framework**: Win32 API (Native Windows)
 - **Compiler**: MinGW / g++
 - **Libraries**: `comctl32`, `gdi32`, `user32`
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -45,13 +45,13 @@ After successful compilation, execute the generated file:
 > [!TIP]
 > If you encounter a "Permission Denied" error during compilation, it means the application is likely still running in the background. Close it or run `taskkill /F /IM main.exe` to terminate it.
 
-## 🎨 UI Design
+##  UI Design
 
 The interface is designed with **Color Theory** in mind:
 - **Background**: `#0F172A` (Deep Navy) for reduced eye strain and a premium feel.
 - **Accents**: `#38BDF8` (Sky Blue) for interactive elements and list highlights.
 - **Typography**: Optimized using **Segoe UI** for maximum clarity and professional appearance.
 
-## 📜 License
+##  License
 
 This project is developed for educational purposes (OOP Assignment). Feel free to modify and adapt it for your own needs.
