@@ -1,2 +1,6 @@
-*.class
 *.exe
+*.o
+*.obj
+.vscode/
+.gemini/
+*.log
